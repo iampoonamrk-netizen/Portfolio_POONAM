@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Poonam Kalal — Java Full-Stack Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #090d16;
+    --bg-2: #0e1524;
+    --glass: rgba(255,255,255,0.045);
+    --glass-strong: rgba(255,255,255,0.07);
+    --glass-border: rgba(255,255,255,0.09);
+    --teal: #3fe8c4;
+    --teal-dim: #2bb99a;
+    --violet: #7c8cff;
+    --text: #eef1f8;
+    --muted: #93a0ba;
+    --muted-dim: #5c6883;
+    --display: 'Space Grotesk', sans-serif;
+    --body: 'Inter', sans-serif;
+    --mono: 'JetBrains Mono', monospace;
+  }
+
+  *{ margin:0; padding:0; box-sizing:border-box; }
+
+  html{ scroll-behavior:smooth; }
+
+  body{
+    background: radial-gradient(1200px 700px at 80% -10%, rgba(124,140,255,0.10), transparent 60%),
+                radial-gradient(900px 600px at -10% 20%, rgba(63,232,196,0.07), transparent 55%),
+                var(--bg);
+    color: var(--text);
+    font-family: var(--body);
+    line-height: 1.5;
+    overflow-x: hidden;
+  }
+
+  a { color: inherit; }
+
+  .wrap{ max-width: 1180px; margin: 0 auto; padding: 0 32px; }
+
+  /* ---------- NAV ---------- */
+  nav{
+    position: sticky; top:0; z-index: 50;
+    backdrop-filter: blur(16px) saturate(140%);
+    background: rgba(9,13,22,0.6);
+    border-bottom: 1px solid var(--glass-border);
+  }
+  nav .wrap{ display:flex; align-items:center; justify-content:space-between; height:72px; }
+  .brand{ font-family: var(--display); font-weight:600; font-size:1.05rem; letter-spacing:0.02em; display:flex; align-items:center; gap:10px;}
+  .brand-dot{ width:8px; height:8px; border-radius:50%; background: var(--teal); box-shadow: 0 0 12px var(--teal); }
+  .navlinks{ display:flex; gap:32px; font-size:0.92rem; color: var(--muted); }
+  .navlinks a{ text-decoration:none; transition: color .2s ease; }
+  .navlinks a:hover, .navlinks a:focus-visible{ color: var(--text); }
+  .nav-cta{
+    font-family: var(--mono); font-size:0.82rem; padding:9px 16px; border-radius:8px;
+    border:1px solid var(--glass-border); background: var(--glass);
+    text-decoration:none; color: var(--text); transition: all .2s ease;
+  }
+  .nav-cta:hover{ background: var(--glass-strong); border-color: rgba(63,232,196,0.4); }
+  @media (max-width: 760px){ .navlinks{ display:none; } }
+
+  /* ---------- HERO ---------- */
+  .hero{ position:relative; padding: 96px 0 80px; }
+  .hero .wrap{ display:grid; grid-template-columns: 1.1fr 0.9fr; gap:48px; align-items:center; }
+  @media (max-width: 900px){ .hero .wrap{ grid-template-columns: 1fr; } }
+
+  .avatar-wrap{
+    width:88px; height:88px; border-radius:50%; padding:4px; margin-bottom:26px;
+    background: linear-gradient(135deg, var(--teal), var(--violet));
+    box-shadow: 0 10px 30px rgba(63,232,196,0.2);
+  }
+  .avatar{
+    width:100%; height:100%; border-radius:50%; object-fit:cover; display:block;
+    border:3px solid var(--bg);
+  }
+
+  .eyebrow{
+    font-family: var(--mono); font-size:0.8rem; color: var(--teal);
+    letter-spacing:0.08em; text-transform:uppercase; display:flex; align-items:center; gap:10px; margin-bottom:22px;
+  }
+  .eyebrow::before{ content:''; width:28px; height:1px; background: var(--teal); display:inline-block; }
+
+  h1{
+    font-family: var(--display); font-weight:700; line-height:1.04;
+    font-size: clamp(2.6rem, 5.2vw, 4.4rem); letter-spacing:-0.01em;
+  }
+  h1 .accent{ color: var(--teal); }
+
+  .hero-role{
+    font-family: var(--display); font-weight:500; color: var(--muted);
+    font-size: clamp(1.05rem, 2vw, 1.3rem); margin-top:14px;
+  }
+
+  .hero-desc{ margin-top:22px; max-width:560px; color: var(--muted); font-size:1.02rem; }
+
+  .hero-actions{ display:flex; gap:14px; margin-top:34px; flex-wrap:wrap; }
+  .btn{
+    font-family: var(--body); font-weight:600; font-size:0.94rem; padding:14px 24px; border-radius:10px;
+    text-decoration:none; display:inline-flex; align-items:center; gap:8px; transition: transform .2s ease, box-shadow .2s ease;
+  }
+  .btn-primary{ background: linear-gradient(135deg, var(--teal), var(--teal-dim)); color:#04140f; box-shadow: 0 8px 24px rgba(63,232,196,0.25); }
+  .btn-primary:hover{ transform: translateY(-2px); box-shadow: 0 12px 30px rgba(63,232,196,0.35); }
+  .btn-ghost{ border:1px solid var(--glass-border); background: var(--glass); color: var(--text); }
+  .btn-ghost:hover{ transform: translateY(-2px); background: var(--glass-strong); }
+
+  .hero-meta{ display:flex; gap:26px; margin-top:44px; flex-wrap:wrap; }
+  .meta-item{ font-family: var(--mono); font-size:0.85rem; color: var(--muted-dim); }
+  .meta-item b{ color: var(--text); font-weight:500; }
+
+  /* ---------- 3D STACK (signature element) ---------- */
+  .stage{
+    perspective: 1400px; height: 440px; display:flex; align-items:center; justify-content:center;
+    position:relative;
+  }
+  .scene{
+    position:relative; width:320px; height:320px; transform-style:preserve-3d;
+    transform: rotateX(52deg) rotateZ(-40deg);
+    transition: transform .15s ease-out;
+  }
+  .layer{
+    position:absolute; left:50%; top:50%;
+    width:260px; height:76px; margin:-38px 0 0 -130px;
+    border-radius:14px;
+    background: var(--glass-strong);
+    border:1px solid var(--glass-border);
+    backdrop-filter: blur(6px);
+    display:flex; align-items:center; justify-content:space-between; padding:0 20px;
+    box-shadow: 0 30px 60px rgba(0,0,0,0.45);
+  }
+  .layer .lname{ font-family:var(--display); font-weight:600; font-size:0.86rem; transform: rotateZ(40deg) rotateX(-52deg); }
+  .layer .ltag{ font-family:var(--mono); font-size:0.68rem; color: var(--muted-dim); transform: rotateZ(40deg) rotateX(-52deg); white-space:nowrap; }
+  .layer:nth-child(1){ transform: translateZ(140px); border-color: rgba(124,140,255,0.35); }
+  .layer:nth-child(2){ transform: translateZ(85px); }
+  .layer:nth-child(3){ transform: translateZ(30px); border-color: rgba(63,232,196,0.4); }
+  .layer:nth-child(4){ transform: translateZ(-25px); }
+  .layer:nth-child(5){ transform: translateZ(-80px); border-color: rgba(63,232,196,0.25); }
+  .layer:nth-child(1) .lname{ color: var(--violet); }
+  .layer:nth-child(3) .lname, .layer:nth-child(5) .lname{ color: var(--teal); }
+  .stage-caption{
+    position:absolute; bottom:0; left:0; right:0; text-align:center;
+    font-family: var(--mono); font-size:0.78rem; color: var(--muted-dim);
+  }
+  @media (max-width: 900px){ .stage{ height:340px; } .scene{ transform: rotateX(48deg) rotateZ(-40deg) scale(0.85); } }
+
+  /* ---------- SECTION SHELL ---------- */
+  section{ padding: 90px 0; border-top: 1px solid var(--glass-border); }
+  .section-head{ display:flex; align-items:baseline; gap:16px; margin-bottom:44px; }
+  .section-num{ font-family: var(--mono); color: var(--teal-dim); font-size:0.9rem; }
+  h2{ font-family: var(--display); font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight:600; }
+  .section-sub{ color: var(--muted); max-width:640px; margin-top:10px; font-size:0.98rem; }
+
+  /* ---------- ABOUT ---------- */
+  .about-grid{ display:grid; grid-template-columns: 1.3fr 1fr; gap:40px; }
+  @media (max-width: 860px){ .about-grid{ grid-template-columns:1fr; } }
+  .about-text{ color: var(--muted); font-size:1.02rem; }
+  .about-text strong{ color: var(--text); font-weight:600; }
+  .about-card{
+    background: var(--glass); border:1px solid var(--glass-border); border-radius:16px; padding:28px;
+  }
+  .stat-row{ display:flex; justify-content:space-between; padding:14px 0; border-bottom:1px solid var(--glass-border); gap:16px; }
+  .stat-row:last-child{ border-bottom:none; }
+  .stat-label{ color: var(--muted-dim); font-size:0.88rem; white-space:nowrap; }
+  .stat-value{ font-family: var(--mono); font-size:0.9rem; color: var(--teal); text-align:right; }
+
+  /* ---------- SKILLS ---------- */
+  .skill-grid{ display:grid; grid-template-columns: repeat(3, 1fr); gap:20px; }
+  @media (max-width: 860px){ .skill-grid{ grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 560px){ .skill-grid{ grid-template-columns: 1fr; } }
+  .skill-card{
+    background: var(--glass); border:1px solid var(--glass-border); border-radius:16px; padding:22px;
+    transition: transform .25s ease, border-color .25s ease, background .25s ease;
+  }
+  .skill-card:hover{ transform: translateY(-4px); border-color: rgba(63,232,196,0.3); background: var(--glass-strong); }
+  .skill-title{ font-family: var(--display); font-weight:600; font-size:0.95rem; color: var(--teal); margin-bottom:14px; }
+  .chip-row{ display:flex; flex-wrap:wrap; gap:8px; }
+  .chip{
+    font-family: var(--mono); font-size:0.76rem; padding:6px 10px; border-radius:7px;
+    background: rgba(255,255,255,0.03); border:1px solid var(--glass-border); color: var(--muted);
+  }
+
+  /* ---------- EXPERIENCE ---------- */
+  .exp-item{ display:grid; grid-template-columns: 200px 1fr; gap:32px; }
+  @media (max-width: 700px){ .exp-item{ grid-template-columns: 1fr; gap:12px; } }
+  .exp-when{ font-family: var(--mono); color: var(--muted-dim); font-size:0.85rem; }
+  .exp-role{ font-family: var(--display); font-weight:600; font-size:1.15rem; margin-bottom:4px; }
+  .exp-co{ color: var(--teal); font-size:0.92rem; margin-bottom:18px; }
+  .exp-co span{ color: var(--muted-dim); }
+  .exp-list{ list-style:none; }
+  .exp-list li{ position:relative; padding-left:22px; margin-bottom:12px; color: var(--muted); font-size:0.95rem; }
+  .exp-list li::before{ content:'▹'; position:absolute; left:0; color: var(--teal); }
+
+  /* ---------- PROJECT ---------- */
+  .project-card{
+    background: linear-gradient(160deg, rgba(124,140,255,0.06), rgba(63,232,196,0.04));
+    border:1px solid var(--glass-border); border-radius:20px; padding:40px;
+  }
+  .project-head{ display:flex; justify-content:space-between; align-items:flex-start; gap:20px; flex-wrap:wrap; margin-bottom:20px; }
+  .project-title{ font-family: var(--display); font-size:1.4rem; font-weight:600; }
+  .project-when{ font-family: var(--mono); font-size:0.82rem; color: var(--muted-dim); }
+  .project-desc{ color: var(--muted); max-width:760px; margin-bottom:24px; }
+  .flow{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:28px; }
+  .flow-node{
+    font-family: var(--mono); font-size:0.78rem; padding:8px 14px; border-radius:8px;
+    background: var(--glass-strong); border:1px solid var(--glass-border);
+  }
+  .flow-arrow{ color: var(--teal-dim); }
+  .stack-tags{ display:flex; flex-wrap:wrap; gap:8px; }
+
+  /* ---------- CONTACT ---------- */
+  .contact{ text-align:center; }
+  .contact h2{ margin-bottom:14px; }
+  .contact-sub{ color: var(--muted); max-width:480px; margin: 0 auto 36px; }
+  .contact-grid{ display:flex; justify-content:center; gap:18px; flex-wrap:wrap; }
+  .contact-card{
+    background: var(--glass); border:1px solid var(--glass-border); border-radius:14px;
+    padding:20px 26px; min-width:200px; text-decoration:none; transition: all .2s ease;
+  }
+  .contact-card:hover{ border-color: rgba(63,232,196,0.4); transform: translateY(-3px); }
+  .contact-label{ font-family: var(--mono); font-size:0.72rem; color: var(--muted-dim); text-transform:uppercase; letter-spacing:0.06em; }
+  .contact-value{ font-family: var(--display); font-size:1rem; margin-top:6px; }
+
+  footer{ padding:36px 0; text-align:center; color: var(--muted-dim); font-family: var(--mono); font-size:0.78rem; border-top:1px solid var(--glass-border); }
+
+  /* ---------- SCROLL PROGRESS ---------- */
+  .progress{
+    position:fixed; top:0; left:0; height:2px; width:0%; z-index:100;
+    background: linear-gradient(90deg, var(--teal), var(--violet));
+    box-shadow: 0 0 8px rgba(63,232,196,0.6);
+  }
+
+  /* ---------- MOBILE NAV ---------- */
+  .nav-toggle{ display:none; background:none; border:1px solid var(--glass-border); border-radius:8px; width:42px; height:38px; color:var(--text); cursor:pointer; }
+  .nav-toggle span{ display:block; width:18px; height:2px; background: var(--text); margin:4px auto; transition: all .25s ease; }
+  .mobile-menu{
+    display:none; flex-direction:column; gap:2px; padding: 8px 32px 20px;
+    background: rgba(9,13,22,0.98); border-bottom:1px solid var(--glass-border);
+  }
+  .mobile-menu a{ padding:12px 0; color: var(--muted); text-decoration:none; font-size:0.95rem; border-bottom:1px solid var(--glass-border); }
+  .mobile-menu.open{ display:flex; }
+  @media (max-width: 760px){
+    .nav-toggle{ display:block; }
+  }
+  .nav-toggle.active span:nth-child(1){ transform: translateY(6px) rotate(45deg); }
+  .nav-toggle.active span:nth-child(2){ opacity:0; }
+  .nav-toggle.active span:nth-child(3){ transform: translateY(-6px) rotate(-45deg); }
+
+  /* ---------- AMBIENT PARTICLES ---------- */
+  .particles{ position:absolute; inset:0; overflow:hidden; pointer-events:none; z-index:0; }
+  .particle{
+    position:absolute; width:3px; height:3px; border-radius:50%;
+    background: var(--teal); opacity:0.5; filter: blur(0.5px);
+    animation: drift linear infinite;
+  }
+  @keyframes drift{
+    0%{ transform: translateY(0) translateX(0); opacity:0; }
+    10%{ opacity:0.6; }
+    90%{ opacity:0.4; }
+    100%{ transform: translateY(-420px) translateX(30px); opacity:0; }
+  }
+  .hero{ position:relative; }
+  .hero .wrap{ position:relative; z-index:1; }
+
+  /* ---------- SCROLL REVEAL ---------- */
+  .reveal{ opacity:0; transform: translateY(28px); transition: opacity .7s ease, transform .7s ease; }
+  .reveal.in{ opacity:1; transform: translateY(0); }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ transition:none !important; animation:none !important; }
+    .scene{ transform: rotateX(52deg) rotateZ(-40deg) !important; }
+    .reveal{ opacity:1 !important; transform:none !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="progress" id="progress"></div>
+<nav>
+  <div class="wrap">
+    <div class="brand"><span class="brand-dot"></span> Poonam Kalal</div>
+    <div class="navlinks">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#experience">Experience</a>
+      <a href="#project">Project</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <a class="nav-cta" href="mailto:iampoonamrk@gmail.com">Get in touch</a>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#experience">Experience</a>
+    <a href="#project">Project</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="particles" id="particles"></div>
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">Java Developer · Immediate Joiner</div>
+      <h1>Building backend systems<br>that keep <span class="accent">Vehicle Commerce & Management Platform</span><br>running.</h1>
+      <p class="hero-role">Spring Boot · Microservices · Apache Kafka · Angular</p>
+      <p class="hero-desc">2.6 years designing secure, high-performance services for a
+        Vehicle Commerce & Management Platform — from customer registration to sales inventory,
+        built on Java, event-driven microservices, and clean REST APIs.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#project">See the project</a>
+        <a class="btn btn-ghost" href="#contact">Contact me</a>
+      </div>
+      <div class="hero-meta">
+        <div class="meta-item"><b>2.6 yrs</b> experience</div>
+        <div class="meta-item"><b>Mumbai</b>, India</div>
+        <div class="meta-item"><b>Java 17</b> · Spring Boot</div>
+      </div>
+    </div>
+
+    <div class="stage" aria-hidden="true">
+      <div class="scene" id="scene">
+        <div class="layer"><span class="lname">Angular UI</span><span class="ltag">frontend</span></div>
+        <div class="layer"><span class="lname">API Gateway</span><span class="ltag">REST · JWT</span></div>
+        <div class="layer"><span class="lname">Microservices</span><span class="ltag">Spring Boot</span></div>
+        <div class="layer"><span class="lname">Kafka Bus</span><span class="ltag">event-driven</span></div>
+        <div class="layer"><span class="lname">MySQL · Redis</span><span class="ltag">persistence</span></div>
+      </div>
+      <div class="stage-caption">// the stack behind every request</div>
+    </div>
+  </div>
+</header>
+
+<section id="about" class="reveal">
+  <div class="wrap">
+    <div class="section-head"><span class="section-num">01</span><h2>About</h2></div>
+    <div class="about-grid">
+      <p class="about-text">
+        Java Full Stack Developer with <strong>2.6 years</strong> of experience in designing, developing,
+        and maintaining scalable enterprise applications using <strong>Java 8, Spring Boot, Spring Security,
+        Microservices, Angular, Hibernate/JPA, Apache Kafka, RESTful APIs</strong>, and <strong>MySQL</strong>.
+        Experienced in developing secure, high-performance backend services, building responsive frontend
+        applications with Angular, and implementing event-driven microservices. Proficient in JWT
+        authentication, database design and optimization, API integration, Git, Maven, Docker, and Agile
+        Scrum methodologies. Strong problem-solving skills with a focus on delivering high-quality,
+        maintainable, and scalable software solutions.
+      </p>
+      <div class="about-card">
+        <div class="stat-row"><span class="stat-label">Current role</span><span class="stat-value">Java Full Stack Developer, CARS24</span></div>
+        <div class="stat-row"><span class="stat-label">Work location</span><span class="stat-value">Bengaluru, Karnataka</span></div>
+        <div class="stat-row"><span class="stat-label">Auth</span><span class="stat-value">Spring Security · JWT · OAuth 2.0</span></div>
+        <div class="stat-row"><span class="stat-label">Cloud</span><span class="stat-value">AWS · EC2 · S3 · RDS</span></div>
+        <div class="stat-row"><span class="stat-label">Availability</span><span class="stat-value">Immediate joiner</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills" class="reveal">
+  <div class="wrap">
+    <div class="section-head"><span class="section-num">02</span><h2>Skills</h2></div>
+    <p class="section-sub">The layers of the stack I work in day to day, from language to deployment.</p>
+    <div class="skill-grid">
+      <div class="skill-card">
+        <div class="skill-title">Languages</div>
+        <div class="chip-row">
+          <span class="chip">Java 17</span><span class="chip">Java 8</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-title">Frontend</div>
+        <div class="chip-row">
+          <span class="chip">Angular</span><span class="chip">HTML5</span><span class="chip">CSS3</span>
+          <span class="chip">TypeScript</span><span class="chip">Bootstrap</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-title">Frameworks</div>
+        <div class="chip-row">
+          <span class="chip">Spring Boot</span><span class="chip">Spring MVC</span><span class="chip">Spring Security</span>
+          <span class="chip">Hibernate/JPA</span><span class="chip">Spring AI</span><span class="chip">Spring Profiles</span>
+          <span class="chip">LangChain4j</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-title">Backend</div>
+        <div class="chip-row">
+          <span class="chip">RESTful APIs</span><span class="chip">Microservices</span><span class="chip">API Gateway</span>
+          <span class="chip">Apache Kafka</span><span class="chip">JWT Authentication</span><span class="chip">OAuth 2.0</span>
+          <span class="chip">Exception Handling</span><span class="chip">Multithreading</span><span class="chip">Design Patterns</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-title">Database</div>
+        <div class="chip-row">
+          <span class="chip">MySQL</span><span class="chip">Redis Cache</span><span class="chip">ER Diagram</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-title">Cloud &amp; DevOps</div>
+        <div class="chip-row">
+          <span class="chip">AWS EC2</span><span class="chip">AWS RDS</span><span class="chip">AWS S3</span>
+          <span class="chip">IAM</span><span class="chip">Docker</span><span class="chip">CI/CD Pipelines</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-title">Tools</div>
+        <div class="chip-row">
+          <span class="chip">Git</span><span class="chip">GitHub</span><span class="chip">Maven</span>
+          <span class="chip">Postman</span><span class="chip">JIRA</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-title">Testing</div>
+        <div class="chip-row">
+          <span class="chip">JUnit 5</span><span class="chip">Mockito</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-title">Methodologies</div>
+        <div class="chip-row">
+          <span class="chip">Agile</span><span class="chip">Scrum</span><span class="chip">SDLC</span>
+          <span class="chip">Sprint Planning</span><span class="chip">Sprint Review</span><span class="chip">Sprint Retrospective</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience" class="reveal">
+  <div class="wrap">
+    <div class="section-head"><span class="section-num">03</span><h2>Experience</h2></div>
+    <div class="exp-item">
+      <div class="exp-when">Feb 2024 — Now</div>
+      <div>
+        <div class="exp-role">Java Full Stack Developer</div>
+        <div class="exp-co">CARS24 <span>· Bengaluru, Karnataka</span></div>
+        <ul class="exp-list">
+  <li>Developed and maintained enterprise applications using Java 17, Spring Boot, and Microservices.</li>
+  <li>Designed and developed RESTful APIs for vehicle management, customer management, bookings, payments, inventory, and order tracking.</li>
+  <li>Implemented Spring Security, JWT, and Role-Based Access Control (RBAC) for secure authentication and authorization.</li>
+  <li>Integrated Apache Kafka for asynchronous communication between microservices and event-driven processing.</li>
+  <li>Developed responsive web applications using Angular, HTML5, CSS3, and TypeScript.</li>
+  <li>Designed and optimized databases using MySQL, Hibernate/JPA, and Redis Cache to improve application performance.</li>
+  <li>Worked with Docker, AWS (EC2, RDS, S3), Git, Maven, and Postman for development, deployment, and API testing.</li>
+  <li>Wrote unit test cases using JUnit 5 and Mockito, ensuring code quality and reliability.</li>
+  <li>Participated in Agile Scrum ceremonies, including sprint planning, daily stand-ups, sprint reviews, and retrospectives.</li>
+  <li>Collaborated with QA engineers, DevOps engineers, product owners, and business analysts to deliver high-quality software releases.</li>
+  <li>Monitored application logs, resolved production issues, and optimized REST API performance to improve system reliability and user experience.</li>
+</ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="project" class="reveal">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-num">04</span>
+      <h2>Featured Project</h2>
+    </div>
+
+    <div class="project-card">
+      <div class="project-head">
+        <div class="project-title">Vehicle Commerce &amp; Management Platform</div>
+        <div class="project-when">Feb 2024 — July 2026 · Automotive Technology Client</div>
+      </div>
+
+      <p class="project-desc">
+        A centralized web application used to manage the complete lifecycle of buying and selling
+        pre-owned vehicles through a secure digital platform. The main objective of the project is to
+        streamline vehicle transactions by providing a centralized system for vehicle listings, customer
+        registration, online vehicle valuation, inspection scheduling, inventory management, bookings,
+        payments, order tracking, and notifications. The application enables customers to buy and sell
+        used vehicles efficiently while helping business teams manage inventory, inspections, pricing,
+        and customer interactions from a single platform.
+      </p>
+
+      <div class="flow">
+        <span class="flow-node">Customer Registration</span>
+        <span class="flow-arrow">→</span>
+
+        <span class="flow-node">Vehicle Listing</span>
+        <span class="flow-arrow">→</span>
+
+        <span class="flow-node">Vehicle Inspection</span>
+        <span class="flow-arrow">→</span>
+
+        <span class="flow-node">Online Valuation</span>
+        <span class="flow-arrow">→</span>
+
+        <span class="flow-node">Booking &amp; Payment</span>
+        <span class="flow-arrow">→</span>
+
+        <span class="flow-node">Order Tracking</span>
+        <span class="flow-arrow">→</span>
+
+        <span class="flow-node">Notifications</span>
+      </div>
+
+      <div class="stack-tags">
+        <span class="chip">Java 17</span><span class="chip">Spring Boot</span><span class="chip">Spring Security</span>
+        <span class="chip">Spring MVC</span><span class="chip">Microservices</span><span class="chip">REST APIs</span>
+        <span class="chip">Angular</span><span class="chip">Hibernate/JPA</span><span class="chip">MySQL</span>
+        <span class="chip">Apache Kafka</span><span class="chip">Redis</span><span class="chip">JWT</span>
+        <span class="chip">Docker</span><span class="chip">AWS EC2/RDS/S3</span><span class="chip">Maven</span>
+        <span class="chip">Git</span><span class="chip">Postman</span><span class="chip">JUnit</span>
+        <span class="chip">Mockito</span><span class="chip">JIRA</span><span class="chip">Agile Scrum</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact reveal">
+  <div class="wrap">
+    <h2>Let's work together</h2>
+    <p class="contact-sub">Immediate joiner, based in Mumbai — open to Java Full Stack roles.</p>
+    <div class="contact-grid">
+      <a class="contact-card" href="tel:6361126503"><div class="contact-label">Phone</div><div class="contact-value">6361126503</div></a>
+      <a class="contact-card" href="mailto:iampoonamrk@gmail.com"><div class="contact-label">Email</div><div class="contact-value">iampoonamrk@gmail.com</div></a>
+      <div class="contact-card"><div class="contact-label">Location</div><div class="contact-value">Mumbai, India</div></div>
+    </div>
+  </div>
+</section>
+
+<footer>© 2026 Poonam Kalal — built with Java, Spring Boot, and a bit of Angular</footer>
+
+<script>
+  const scene = document.getElementById('scene');
+  const stage = scene.parentElement;
+  const baseRX = 52, baseRZ = -40;
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (!reduceMotion) {
+    stage.addEventListener('mousemove', (e) => {
+      const rect = stage.getBoundingClientRect();
+      const x = (e.clientX - rect.left) / rect.width - 0.5;
+      const y = (e.clientY - rect.top) / rect.height - 0.5;
+      const rx = baseRX - y * 14;
+      const rz = baseRZ - x * 18;
+      scene.style.transform = `rotateX(${rx}deg) rotateZ(${rz}deg)`;
+    });
+    stage.addEventListener('mouseleave', () => {
+      scene.style.transform = `rotateX(${baseRX}deg) rotateZ(${baseRZ}deg)`;
+    });
+  }
+
+  // Scroll progress bar
+  const progress = document.getElementById('progress');
+  window.addEventListener('scroll', () => {
+    const h = document.documentElement;
+    const scrolled = (h.scrollTop) / (h.scrollHeight - h.clientHeight) * 100;
+    progress.style.width = scrolled + '%';
+  });
+
+  // Mobile nav toggle
+  const navToggle = document.getElementById('navToggle');
+  const mobileMenu = document.getElementById('mobileMenu');
+  navToggle.addEventListener('click', () => {
+    const open = mobileMenu.classList.toggle('open');
+    navToggle.classList.toggle('active', open);
+    navToggle.setAttribute('aria-expanded', open);
+  });
+  mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    mobileMenu.classList.remove('open');
+    navToggle.classList.remove('active');
+    navToggle.setAttribute('aria-expanded', false);
+  }));
+
+  // Scroll reveal
+  if (!reduceMotion && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  } else {
+    document.querySelectorAll('.reveal').forEach(el => el.classList.add('in'));
+  }
+
+  // Ambient particles (Kafka event stream feel)
+  if (!reduceMotion) {
+    const field = document.getElementById('particles');
+    const count = window.innerWidth < 700 ? 14 : 26;
+    for (let i = 0; i < count; i++) {
+      const p = document.createElement('div');
+      p.className = 'particle';
+      p.style.left = Math.random() * 100 + '%';
+      p.style.bottom = (Math.random() * 40) + 'px';
+      p.style.animationDuration = (8 + Math.random() * 10) + 's';
+      p.style.animationDelay = (Math.random() * 10) + 's';
+      if (Math.random() > 0.6) p.style.background = 'var(--violet)';
+      field.appendChild(p);
+    }
+  }
+</script>
+
+</body>
+</html>
